@@ -1,0 +1,9 @@
+a8419e46a51d5bcc7cf04da2eb17671c  env_gencode_v50_exns_byTx.rds
+33237baf8cf5d7b9733d798eba3a5fcd  env_gencode_v50_seqs_byTx.rds
+1e599d9596b1fd655744ffc39f967d00  env_gencode_v50_set.rds
+d9be011b9c0eaf490123bc177baec3d9  gr_gencode_v50_spl-mask.rds
+d9edf9de564b1201d607d353ee84521f  gr_gencode_v50_txs-mask.rds
+9d4211fb43d92332be17de5faeb80888  gr_gencode_v50_txs.rds
+eb4e75ad6ad227d50ea89cfe3e268a28  tri-keys_gencode_v50_all-stop-making-snvs.rds
+604bd24453e572976ef8c7b3889422a0  tri-vals_gencode_v50_all-stop-making-snvs.rds
+36c216d183ec1fb27964a916c20ea44c  provenance.txt

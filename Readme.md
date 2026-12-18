@@ -4,6 +4,8 @@
 
 - [Introduction](#introduction)
 - [Installation](#installation)
+- [Annotating GRCh38 variants with GENCODE v50](#annotating-grch38-variants-with-gencode-v50)
+- [Building the GENCODE v50 provider](#building-the-gencode-v50-provider)
 - [Example](#annotating-variants-from-grch37-or-grch38-assemblies)
 - [Additional information](#additional-information)
 
@@ -11,9 +13,11 @@
 
 This repository contains R data packages for the `aenmd` package; `aenmd` annotates transcripts with variants that cause premature termination codons with regard to predicted escape nonsense-mediated decay (NMD). `aenmd` uses data objects derived from transcript models, and here we provide them for transcript sets for the GRCh37 and GRCh38 assemblies. This makes it straight-forward to use `aenmd` with variant annotations from either assembly.
 
-Currently, the repository contains three data packages:
+Human annotation packages:
 
 - `aenmd.data.ensdb.v105` High-confidence transcript set based on Ensembl version 105. High-confidence means protein-coding transcripts with transcript support level 1 (or single exon transcripts).
+
+- `aenmd.data.gencode.v50` Human GRCh38 annotations from [GENCODE release 50](https://www.gencodegenes.org/human/release_50.html).
 
 - `aenmd.data.gencode.v43` Protein-coding transcripts from [GENCODE version 43](https://www.gencodegenes.org/human/release_43.html).
 
@@ -33,6 +37,12 @@ if(!require(remotes)){
 remotes::install_github(repo = "kostkalab/aenmd_data",
                           subdir = "aenmd.data.ensdb.v105")
 
+#- install GENCODE v50 transcripts on GRCh38
+remotes::install_github(
+    repo = "kostkalab/aenmd_data",
+    subdir = "aenmd.data.gencode.v50"
+)
+
 #- install GENCODE v43 transcripts on GRCh38
 remotes::install_github(repo = "kostkalab/aenmd_data",
                           subdir = 'aenmd.data.gencode.v43')
@@ -42,6 +52,64 @@ remotes::install_github(repo = "kostkalab/aenmd_data",
                           subdir = 'aenmd.data.gencode.v43.grch37')
 
 ```
+
+#### Annotating GRCh38 variants with GENCODE v50
+
+With aenmd 0.4.0 and the v50 provider installed, select the provider and run
+the bundled ClinVar GRCh38 sample.
+
+```R
+library(aenmd)
+ad_swap_annotation("aenmd.data.gencode.v50")
+
+vcf <- system.file(
+    "extdata", "clinvar_20221211_noinfo_sample1k.vcf.gz", package = "aenmd"
+)
+variants <- aenmd:::parse_vcf_vcfR(vcf, verbose = FALSE)$vcf_rng
+filtered <- process_variants(variants, verbose = FALSE)
+annotations <- annotate_nmd(filtered, rettype = "gr")
+
+length(filtered)     # 91 retained variants
+length(annotations)  # 1,467 variant–transcript pairs
+```
+
+#### Building the GENCODE v50 provider
+
+To regenerate the provider's bundled data, use the comprehensive
+reference-chromosome GTF and primary assembly FASTA from
+[GENCODE v50](https://www.gencodegenes.org/human/release_50.html).
+
+From the package directory, create the Linux x86-64 build environment with
+the pinned Conda package list and install the Bioconductor 3.24 dependencies.
+Choose an environment prefix outside the package directory.
+
+```sh
+build_env=/path/to/gencode50-bioc324
+mamba create -p "$build_env" --file data-raw/conda-linux-64.txt
+unset R_LIBS R_LIBS_SITE
+export R_LIBS_USER="$build_env/lib/R/library"
+mamba run -p "$build_env" Rscript --vanilla data-raw/install-dependencies.R
+```
+
+In the same shell, pass the two original compressed files.
+
+```sh
+mamba run -p "$build_env" Rscript --vanilla data-raw/build.R \
+    /path/to/gencode.v50.annotation.gtf.gz \
+    /path/to/GRCh38.primary_assembly.genome.fa.gz
+mamba run -p "$build_env" R --vanilla CMD build .
+```
+
+The build verifies the official input checksums, stages the uncompressed
+reference and generated artifacts, and publishes the bundle to
+`inst/extdata/` after generation succeeds. The bundle records input URLs,
+tool versions, transcript selection counts, and file checksums. Allow disk
+space for the uncompressed reference and memory for the genome-wide
+stop-making SNV index. Data filenames follow the v43 layout. The CDS
+sequence environment uses XZ compression.
+
+Transcript selection follows the v43 rules. Canonical status comes from
+the v50 GTF's `Ensembl_canonical` tag.
 
 #### Annotating variants from GRCh37 or GRCh38 assemblies
 

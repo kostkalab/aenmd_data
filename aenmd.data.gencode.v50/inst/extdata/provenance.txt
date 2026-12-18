@@ -1,0 +1,25 @@
+GENCODE: 50
+Assembly: GRCh38.p14
+Ensembl: 116
+Chromosomes: chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY,chrM
+Input: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/gencode.v50.annotation.gtf.gz 2d273848c6068682fabea72fae4896a9
+Input: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/GRCh38.primary_assembly.genome.fa.gz da1a11258be075cfa7af718162c894e7
+R: 4.6.2
+Bioconductor: 3.24
+BiocManager: 1.30.27
+Biostrings: 2.82.0
+GenomeInfoDb: 1.50.0
+GenomicFeatures: 1.66.0
+GenomicRanges: 1.66.0
+IRanges: 2.48.0
+Rsamtools: 2.30.1
+R.utils: 2.13.0
+rtracklayer: 1.73.0
+S4Vectors: 0.52.1
+txdbmaker: 1.9.0
+Transcripts with CDS: 370886
+Excluded for CDS length modulo three: 19439
+Excluded for short CDS after frame check: 18
+Excluded for gene biotype after CDS checks: 163
+Transcripts retained: 351266
+Stop-making SNV keys: 5123274
