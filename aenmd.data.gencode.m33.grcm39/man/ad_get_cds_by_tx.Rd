@@ -2,16 +2,17 @@
 % Please edit documentation in R/accessors.R
 \name{ad_get_cds_by_tx}
 \alias{ad_get_cds_by_tx}
-\title{Coding sequence, stratified by transcript}
+\title{Get the coding DNA sequence of a transcript}
 \usage{
 ad_get_cds_by_tx(txname)
 }
 \arguments{
-\item{txname}{String. Name of transcript}
+\item{txname}{A single versioned GENCODE transcript identifier.}
 }
 \value{
-DNAString. Coding sequence
+A \code{DNAString} containing the spliced coding sequence,
+  or \code{NULL} if the transcript is absent.
 }
 \description{
-Coding sequence, stratified by transcript
+Get the coding DNA sequence of a transcript
 }

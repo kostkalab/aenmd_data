@@ -2,16 +2,17 @@
 % Please edit documentation in R/accessors.R
 \name{ad_get_exns_by_tx}
 \alias{ad_get_exns_by_tx}
-\title{Exons, stratified by transcript}
+\title{Get the coding exons of a transcript}
 \usage{
 ad_get_exns_by_tx(txname)
 }
 \arguments{
-\item{txname}{String. Name of transcript}
+\item{txname}{A single versioned GENCODE transcript identifier.}
 }
 \value{
-GRanges. Exons, sorted 5' to 3'
+A \code{GRanges} of coding exons in 5' to 3' transcript order,
+  or \code{NULL} if the transcript is absent.
 }
 \description{
-Exons, stratified by transcript
+Get the coding exons of a transcript
 }

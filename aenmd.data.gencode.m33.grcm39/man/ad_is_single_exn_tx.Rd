@@ -2,19 +2,17 @@
 % Please edit documentation in R/accessors.R
 \name{ad_is_single_exn_tx}
 \alias{ad_is_single_exn_tx}
-\title{Query for single exon transcripts}
+\title{Check for single-exon transcripts}
 \usage{
 ad_is_single_exn_tx(txname)
 }
 \arguments{
-\item{txname}{String. Name of transcript}
+\item{txname}{A character vector of versioned GENCODE transcript identifiers.}
 }
 \value{
-Logical. TRUE if txname is a single exon transcript.
+One logical value per identifier. Missing or unrecognized identifiers
+  return \code{FALSE}.
 }
 \description{
-Query for single exon transcripts
-}
-\details{
-Caveat: This function returns "FALSE" for single exon transcripts that are not in the transcript set.
+Check for single-exon transcripts
 }

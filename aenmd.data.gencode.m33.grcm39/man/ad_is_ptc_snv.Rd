@@ -2,18 +2,22 @@
 % Please edit documentation in R/accessors.R
 \name{ad_is_ptc_snv}
 \alias{ad_is_ptc_snv}
-\title{Query stop-making SNVs by transcript}
+\title{Check for stop-gain SNVs}
 \usage{
 ad_is_ptc_snv(keys, txname = NULL)
 }
 \arguments{
-\item{keys}{Character vector. SNVs to be checked.}
+\item{keys}{A character vector of SNV keys in the form
+\code{chrom:start|ref|alt}. Use NCBI chromosome names and pad the
+one-based position to nine digits.}
 
-\item{txname}{String. Transcript name.}
+\item{txname}{A single versioned GENCODE transcript identifier.
+Use \code{NULL} to query across all transcripts.}
 }
 \value{
-Logical. For each key, whether it is PTC-generating in txname.
+One logical value per key indicating whether it introduces a
+  premature stop codon in the requested transcript or transcript set.
 }
 \description{
-Query stop-making SNVs by transcript
+Check for stop-gain SNVs
 }

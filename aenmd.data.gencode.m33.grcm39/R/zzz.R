@@ -1,37 +1,3 @@
-
-#- Load processed ANNOTATION INFORMATION
-#---------------------------------------
-
-#- we keep the info a dedicated environment, in the package name
-
-._EA_exn_env      <- NULL #- exons we use
-._EA_cds_env      <- NULL #- cds sequences we use
-._EA_txs_gr       <- NULL #- mask for all splice regions
-._EA_txs_mask_gr  <- NULL #- mask for all splice regions
-._EA_spl_mask_gr  <- NULL #- mask for all splice regions
-._EA_set_env      <- NULL #- dictionary of single exon transcripts 
-._EA_snv_tri      <- NULL #- SNVs that cause stop-gains in transcripts we use
-
-
-.onLoad <- function(libname, pkgname) {
-
-    #- load envs containing data we need
-    #-----------------------------------
-    prefix       <- system.file("extdata", package = "aenmd.data.gencode.v43")
-
-    ._EA_exn_env     <<- future::future({readRDS(paste0(prefix,'/','env_gencode_v43_exns_byTx.rds'))}, lazy = TRUE)
-    ._EA_cds_env     <<- future::future({readRDS(paste0(prefix,'/','env_gencode_v43_seqs_byTx.rds'))}, lazy = TRUE)
-    ._EA_txs_gr      <<- future::future({readRDS(paste0(prefix,'/','gr_gencode_v43_txs.rds'))}, lazy = TRUE)
-    ._EA_txs_mask_gr <<- future::future({readRDS(paste0(prefix,'/','gr_gencode_v43_txs-mask.rds'))}, lazy = TRUE)
-    ._EA_set_env     <<- future::future({readRDS(paste0(prefix,'/','env_gencode_v43_set.rds'))}, lazy = TRUE)
-    ._EA_spl_mask_gr <<- future::future({readRDS(paste0(prefix,'/','gr_gencode_v43_spl-mask.rds'))}, lazy = TRUE)
-    ._EA_snv_tri     <<- future::future({
-        m_keys <- readRDS(paste0(prefix,'/','tri-keys_gencode_v43_all-stop-making-snvs.rds'))
-        m_vals <- readRDS(paste0(prefix,'/','tri-vals_gencode_v43_all-stop-making-snvs.rds'))
-        m_trie <- triebeard::trie(keys = m_keys, values = m_vals)},
-        lazy = TRUE, seed = TRUE)
-}
-
 #' Exons (coding DNA) of all the transcripts in this package's transcript set
 #'
 #' @name EA_exn_env

@@ -1,0 +1,9 @@
+GRCm39 primary FASTA MD5: bffa410b822ae1518413091fed1e4aa8
+M33 input MD5: env_gencode_v43_exns_byTx.rds b7fc0feadb7e9fc49cc6bd1e1a069002
+M33 input MD5: env_gencode_v43_seqs_byTx.rds b2d3b2865b96b8fa7e0652727365416a
+M33 input MD5: gr_gencode_v43_txs-mask.rds 41afa94e3416dde9ed1c5a2601e9284a
+Indexed transcripts: 55955
+Unique stop-gain SNVs: 4554150
+Reference bases verified: 10000
+Output MD5: tri-keys_gencode_m33_all-stop-making-snvs.rds 4b98a4d64b420f48f77d9ff0690b51dc
+Output MD5: tri-vals_gencode_m33_all-stop-making-snvs.rds 08a7eaf889b5da9b78b07ac8bbe11fcd

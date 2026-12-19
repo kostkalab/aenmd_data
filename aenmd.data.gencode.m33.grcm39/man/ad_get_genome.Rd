@@ -2,16 +2,18 @@
 % Please edit documentation in R/accessors.R
 \name{ad_get_genome}
 \alias{ad_get_genome}
-\title{Genome info}
+\title{Get the annotation genome}
 \usage{
 ad_get_genome(details = FALSE)
 }
 \arguments{
-\item{details}{Logical. If TRUE, return seqinfo object. Default: FALSE.}
+\item{details}{Logical scalar. If \code{TRUE}, return reference sequence
+information.}
 }
 \value{
-GRanges, one range per transcript
+The assembly name as a character string or, when \code{details}
+  is \code{TRUE}, a \code{Seqinfo} object.
 }
 \description{
-Genome info
+This package provides mouse GENCODE M33 annotation on GRCm39.
 }

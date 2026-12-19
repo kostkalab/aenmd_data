@@ -136,7 +136,7 @@ GenomeInfoDb::seqinfo(TX_INFO) <- GenomeInfoDb::seqinfo(txdb)
 
 #- SAVE RESULT
 #-------------
-saveRDS(CDS_EXN_RNG_BY_TX,     file = "../inst/extdata/grl_gencode_v43_exns_byTx.rds")
+saveRDS(CDS_EXN_RNG_BY_TX,     file = file.path(PREFIX, "grl_gencode_v43_exns_byTx.rds"))
 ################################################################################
 saveRDS(TX_INFO,    		   file = paste0(PREFIX,"/gr_gencode_v43_txs.rds"))
 ################################################################################
@@ -201,7 +201,7 @@ CDS_TO_TX <- tst
 #           seqnames        ranges strand |                       transcript_id
 
 ###########################################################################
-saveRDS(CDS_TO_TX,   file = "../inst/extdata/gr_gencode_v43_txs-mask.rds")
+saveRDS(CDS_TO_TX,   file = file.path(PREFIX, "gr_gencode_v43_txs-mask.rds"))
 ###########################################################################
 
 

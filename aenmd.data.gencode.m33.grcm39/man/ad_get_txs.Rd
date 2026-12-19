@@ -2,13 +2,14 @@
 % Please edit documentation in R/accessors.R
 \name{ad_get_txs}
 \alias{ad_get_txs}
-\title{Transcripts considered}
+\title{Get the annotated transcripts}
 \usage{
 ad_get_txs()
 }
 \value{
-GRanges, one range per transcript
+A \code{GRanges} with one range per transcript and transcript
+  annotation in its metadata.
 }
 \description{
-Transcripts considered
+Get the annotated transcripts
 }

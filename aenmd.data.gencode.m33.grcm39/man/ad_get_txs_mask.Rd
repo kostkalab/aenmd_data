@@ -2,13 +2,14 @@
 % Please edit documentation in R/accessors.R
 \name{ad_get_txs_mask}
 \alias{ad_get_txs_mask}
-\title{Transcript mask}
+\title{Get the coding exon mask}
 \usage{
 ad_get_txs_mask()
 }
 \value{
-GRanges, one range for exon - to - transcript mapping
+A \code{GRanges} of coding intervals. The \code{transcript_id}
+  metadata column lists the overlapping coding transcripts for each interval.
 }
 \description{
-Transcript mask
+Get the coding exon mask
 }

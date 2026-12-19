@@ -2,13 +2,13 @@
 % Please edit documentation in R/accessors.R
 \name{ad_get_spl_mask}
 \alias{ad_get_spl_mask}
-\title{Splice mask}
+\title{Get the splice-region mask}
 \usage{
 ad_get_spl_mask()
 }
 \value{
-GRanges splice regions
+A \code{GRanges} of splice-region intervals.
 }
 \description{
-Splice mask
+Get the splice-region mask
 }

@@ -5,13 +5,14 @@
 - [Introduction](#introduction)
 - [Installation](#installation)
 - [Annotating GRCh38 variants with GENCODE v50](#annotating-grch38-variants-with-gencode-v50)
+- [Using the GENCODE M33 mouse annotation](#using-the-gencode-m33-mouse-annotation)
 - [Building the GENCODE v50 provider](#building-the-gencode-v50-provider)
 - [Example](#annotating-variants-from-grch37-or-grch38-assemblies)
 - [Additional information](#additional-information)
 
 #### Introduction
 
-This repository contains R data packages for the `aenmd` package; `aenmd` annotates transcripts with variants that cause premature termination codons with regard to predicted escape nonsense-mediated decay (NMD). `aenmd` uses data objects derived from transcript models, and here we provide them for transcript sets for the GRCh37 and GRCh38 assemblies. This makes it straight-forward to use `aenmd` with variant annotations from either assembly.
+This repository contains R data packages for `aenmd`, which predicts escape from nonsense-mediated decay (NMD) for variants that introduce premature stop codons. The packages provide transcript annotations for human GRCh37 and GRCh38 and mouse GRCm39.
 
 Human annotation packages:
 
@@ -71,6 +72,32 @@ annotations <- annotate_nmd(filtered, rettype = "gr")
 
 length(filtered)     # 91 retained variants
 length(annotations)  # 1,467 variant–transcript pairs
+```
+
+#### Using the GENCODE M33 mouse annotation
+
+Select `aenmd.data.gencode.m33.grcm39` to reproduce an analysis on GENCODE
+M33 models with GRCm39 variants. Use package version 0.0.4 or later, which
+provides a mouse stop-gain SNV index.
+
+```r
+remotes::install_github(
+    "kostkalab/aenmd_data",
+    subdir = "aenmd.data.gencode.m33.grcm39"
+)
+aenmd::ad_swap_annotation("aenmd.data.gencode.m33.grcm39")
+```
+
+To regenerate the SNV index, run this command from the M33 package directory
+using the pinned environment described under
+[Building the GENCODE v50 provider](#building-the-gencode-v50-provider). Use the GRCm39
+primary assembly FASTA from the GENCODE M39 download. The script verifies the
+FASTA and uses the original M33 transcript sequences and coding coordinates
+from `inst/extdata`.
+
+```sh
+mamba run -p "$build_env" Rscript --vanilla data-raw/build-snv-index.R \
+    inst/extdata /path/to/GRCm39.primary_assembly.genome.fa.gz /path/to/m33-snv-index
 ```
 
 #### Building the GENCODE v50 provider
