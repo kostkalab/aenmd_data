@@ -1,0 +1,25 @@
+GENCODE: M39
+Assembly: GRCm39
+Ensembl: 116
+Chromosomes: chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chrX,chrY,chrM
+Input: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M39/gencode.vM39.annotation.gtf.gz 00de1ed79904a24be84704aa9d84adce
+Input: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M39/GRCm39.primary_assembly.genome.fa.gz bffa410b822ae1518413091fed1e4aa8
+R: 4.6.2
+Bioconductor: 3.24
+BiocManager: 1.30.27
+Biostrings: 2.82.0
+GenomeInfoDb: 1.50.0
+GenomicFeatures: 1.66.0
+GenomicRanges: 1.66.0
+IRanges: 2.48.0
+Rsamtools: 2.30.1
+R.utils: 2.13.0
+rtracklayer: 1.73.0
+S4Vectors: 0.52.1
+txdbmaker: 1.9.0
+Transcripts with CDS: 270163
+Excluded for CDS length modulo three: 10508
+Excluded for short CDS after frame check: 10
+Excluded for gene biotype after CDS checks: 173
+Transcripts retained: 259472
+Stop-making SNV keys: 5154916

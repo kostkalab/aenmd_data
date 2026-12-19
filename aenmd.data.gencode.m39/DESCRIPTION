@@ -1,0 +1,19 @@
+Package: aenmd.data.gencode.m39
+Type: Package
+Title: Mouse GENCODE Release M39 Annotation Data for aenmd
+Version: 0.0.1
+Authors@R: person("Dennis", "Kostka", email = "kostka@pitt.edu",
+    role = c("aut", "cre"))
+Description: Provides processed mouse transcript annotations from GENCODE
+    release M39 on GRCm39 for prediction of nonsense-mediated decay escape
+    with aenmd.
+License: BSD_2_clause + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    Biostrings,
+    GenomeInfoDb,
+    GenomicRanges,
+    triebeard
+biocViews: AnnotationData, Mus_musculus
+RoxygenNote: 7.3.2

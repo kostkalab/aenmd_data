@@ -5,6 +5,7 @@
 - [Introduction](#introduction)
 - [Installation](#installation)
 - [Annotating GRCh38 variants with GENCODE v50](#annotating-grch38-variants-with-gencode-v50)
+- [Annotating mouse variants with GENCODE M39](#annotating-mouse-variants-with-gencode-m39)
 - [Using the GENCODE M33 mouse annotation](#using-the-gencode-m33-mouse-annotation)
 - [Building the GENCODE v50 provider](#building-the-gencode-v50-provider)
 - [Example](#annotating-variants-from-grch37-or-grch38-assemblies)
@@ -74,6 +75,46 @@ length(filtered)     # 91 retained variants
 length(annotations)  # 1,467 variant–transcript pairs
 ```
 
+#### Annotating mouse variants with GENCODE M39
+
+Install the [GENCODE M39](https://www.gencodegenes.org/mouse/release_M39.html)
+provider and select it with aenmd 0.4.0. Use a VCF on the mouse GRCm39
+assembly.
+
+```R
+remotes::install_github(
+    repo = "kostkalab/aenmd_data",
+    subdir = "aenmd.data.gencode.m39"
+)
+
+library(aenmd)
+ad_swap_annotation("aenmd.data.gencode.m39")
+ad_get_genome()  # "GRCm39"
+
+variants <- aenmd:::parse_vcf_vcfR("mouse-grcm39.vcf.gz")$vcf_rng
+filtered <- process_variants(variants)
+annotations <- annotate_nmd(filtered, rettype = "gr")
+```
+
+To regenerate the M39 bundle, use the pinned R and Bioconductor environment
+described under [Building the GENCODE v50 provider](#building-the-gencode-v50-provider).
+Run that environment setup from `aenmd.data.gencode.m39`, which has its own
+copy of the build environment files. Download the comprehensive CHR GTF and
+primary assembly FASTA from the [GENCODE M39 release](https://www.gencodegenes.org/mouse/release_M39.html).
+
+From `aenmd.data.gencode.m39`, create a build copy whose `inst/extdata`
+directory is still absent. The builder creates that directory after verifying
+its inputs and generating the bundle.
+
+```sh
+build_dir=$(mktemp -d /path/to/scratch/m39-build.XXXXXX)
+cp -R .Rbuildignore DESCRIPTION LICENSE NAMESPACE R man data-raw "$build_dir/"
+mamba run -p "$build_env" Rscript --vanilla "$build_dir/data-raw/build.R" \
+    /path/to/gencode.vM39.annotation.gtf.gz \
+    /path/to/GRCm39.primary_assembly.genome.fa.gz
+(cd "$build_dir" && mamba run -p "$build_env" R --vanilla CMD build .)
+```
+
 #### Using the GENCODE M33 mouse annotation
 
 Select `aenmd.data.gencode.m33.grcm39` to reproduce an analysis on GENCODE
@@ -89,8 +130,7 @@ aenmd::ad_swap_annotation("aenmd.data.gencode.m33.grcm39")
 ```
 
 To regenerate the SNV index, run this command from the M33 package directory
-using the pinned environment described under
-[Building the GENCODE v50 provider](#building-the-gencode-v50-provider). Use the GRCm39
+using the pinned build environment described above for M39. Use the GRCm39
 primary assembly FASTA from the GENCODE M39 download. The script verifies the
 FASTA and uses the original M33 transcript sequences and coding coordinates
 from `inst/extdata`.
