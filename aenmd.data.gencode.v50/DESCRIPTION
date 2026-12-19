@@ -16,3 +16,4 @@ Imports:
     GenomicRanges,
     triebeard
 biocViews: AnnotationData, Homo_sapiens
+RoxygenNote: 7.3.2
